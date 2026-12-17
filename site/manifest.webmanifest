@@ -1,0 +1,17 @@
+{
+  "name": "VITA – Dein Tag gehört dir",
+  "short_name": "VITA",
+  "description": "Struktur, die du selbst baust. Unter 3 Minuten am Tag.",
+  "lang": "de",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080a08",
+  "theme_color": "#080a08",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

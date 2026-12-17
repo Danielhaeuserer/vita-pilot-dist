@@ -1,0 +1,38 @@
+# VITA · Wächter für den Pilot-Server: Sicherheitsprüfung von außen. Läuft im öffentlichen Repo vita-pilot-dist.
+# Wann: alle 15 Minuten, nach jedem Push und von Hand (Actions › Waechter › „Run workflow“).
+# Schlägt eine Prüfung fehl, wird der Lauf rot und GitHub schickt eine E-Mail
+# (an die Person, die den Workflow angelegt bzw. zuletzt wieder eingeschaltet hat).
+# Ohne fremde Actions: nur Bordmittel des Runners (bash, git, curl, openssl, sha256sum, timeout).
+# Was geprüft wird, steht in .github/waechter.sh; jede Prüfung ist eine Zeile OK oder FEHLER.
+name: Waechter
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waechter
+  cancel-in-progress: false
+
+env:
+  VITA_DOMAIN: vita-pilot.danielhaeuserer.de
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Stand aus dem Repo holen
+        run: git clone --quiet --depth 1 --branch main "https://github.com/${GITHUB_REPOSITORY}.git" repo
+      - name: Server von außen prüfen (wartet bis 10 Minuten auf die neue Version)
+        env:
+          VITA_ERWARTETE_INDEX: repo/site/index.html
+          VITA_ERWARTETE_VERSION: repo/site/VERSION.json
+          VITA_WARTEN_SEK: "600"
+        run: bash repo/.github/waechter.sh
