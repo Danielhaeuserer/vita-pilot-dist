@@ -3,7 +3,7 @@
   "short_name": "VITA",
   "description": "Pilot: Deine Daten bleiben auf diesem Handy.",
   "lang": "de",
-  "start_url": "/pilot",
+  "start_url": "/pilot?symbol=1",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
